@@ -606,13 +606,18 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);fo
     <div class="grid3">
       <div class="panel"><div class="tag">Free</div><div class="price">$0</div><p>Budget, goals, debt payoff and net worth with your own numbers, plus <span data-ai>20</span> AI coach questions a month. No card needed.</p><p><a href="#waitlist" data-go="home" data-scroll="waitlist">Start free</a></p></div>
       <div class="panel"><div class="tag">Personal</div><div class="price"><span data-p="personal">$8.99</span> <small data-u>/ mo</small></div><p>Household budgeting with your banks linked, a shared budget, goals and net worth.</p></div>
-      <div class="panel"><div class="tag">Side Hustle</div><div class="price"><span data-p="side_hustle">$17.99</span> <small data-u>/ mo</small></div><p>For freelancers, gig workers and 1099 earners: a separate business ledger, Schedule C categories and a quarterly tax set-aside. Try it free for <span data-trial>14</span> days.</p></div>
+      <div class="panel"><div class="tag">Side Hustle</div><div class="price"><span data-p="side_hustle">$17.99</span> <small data-u>/ mo</small></div><p>For freelancers, gig workers and 1099 earners: a separate business ledger, Schedule C categories, invoicing and a quarterly tax set-aside. Try it free for <span data-trial>14</span> days.</p></div>
     </div>
     <div class="eyebrow" style="margin:28px 0 10px">For your business</div>
     <div class="grid3">
       <div class="panel feature"><div class="tag">Business Connect · keep QuickBooks</div><div class="price"><span data-p="business_connect" data-mo>$39</span> <small>/ business / mo</small></div><p>Your bank matched to QuickBooks with differences flagged, a month-end readiness score and a free seat for your accountant. Each extra business <span data-x="business_connect">$15</span> / mo.</p></div>
       <div class="panel"><div class="tag">Business Books · BlackWise is your books</div><div class="price"><span data-p="business_books" data-mo>$79</span> <small data-u>/ mo</small></div><p>Replaces QuickBooks: the ledger, invoicing, bills, reports and 1099 tracking, for up to 3 users plus your accountant.<span data-xl="business_books"> Each extra business <span data-x="business_books">$29</span> / mo.</span></p><p data-books-wait><strong>Coming soon.</strong> <a href="#waitlist" data-go="home" data-scroll="waitlist">Join the Books waitlist</a></p></div>
       <div class="panel"><div class="tag">Books Pro · several businesses</div><div class="price"><span data-p="business_books_pro" data-mo>$119</span> <small data-u>/ mo</small></div><p>Everything in Business Books, plus classes, projects and consolidated reporting. Every business you own is included.</p><p data-books-wait><strong>Coming soon.</strong> <a href="#waitlist" data-go="home" data-scroll="waitlist">Join the Books waitlist</a></p></div>
+    </div>
+    <div class="eyebrow" style="margin:28px 0 10px">For barbers, tattoo shops and salons</div>
+    <div class="grid2">
+      <div class="panel feature"><div class="tag">Shop add-on · on any paid plan</div><div class="price"><span data-shop="monthly">$29</span> <small>/ business / mo</small></div><p>Online booking that syncs with Google, iCloud and Calendly, deposits and no-show fees, text reminders, a waitlist, and artist commissions checked against what was paid out. Includes <span data-shop="calendars_included">3</span> artist calendars and <span data-shop="texts_included">500</span> texts a month. Each extra calendar <span data-shop="extra_calendar">$8</span> / mo.</p></div>
+      <div class="panel"><div class="tag">Your money stays yours</div><p>Deposits and no-show fees go straight to your own Stripe account. BlackWise takes no cut of them. Past the month's texts, reminders still go out by email.</p><p>Solo artist? Side Hustle plus Shop covers your books, taxes and bookings.</p></div>
     </div>
     <p class="note" style="margin-top:10px">A larger business or a bigger team? <a href="mailto:info@blackwiseai.com?subject=BlackWise%20for%20a%20larger%20business">Contact the BlackWise team</a> for a custom plan.<span data-mo-note hidden> Business plans are billed monthly.</span></p>
     <p class="note" style="margin-top:18px">AI features are included on every paid plan and can always be turned off. Accountants invited by a client pay nothing. Founding members keep their price for life.</p>
@@ -1107,6 +1112,8 @@ function bill(y){
     const yr=y&&p.annual!=null&&!("mo" in el.dataset);el.textContent=money(yr?p.annual:p.monthly);if(u)u.textContent=yr?"/ yr":"/ mo"});
   document.querySelectorAll("[data-x]").forEach(el=>{const p=price.plans[el.dataset.x];if(p&&p.extra_entity!=null)el.textContent=money(p.extra_entity)});
   document.querySelectorAll("[data-xl]").forEach(el=>{const p=price.plans[el.dataset.xl];el.hidden=!p||p.extra_entity==null});
+  const shop=(price.addons||{}).addon_shop;if(shop)document.querySelectorAll("[data-shop]").forEach(el=>{const v=shop[el.dataset.shop];
+    if(v!=null)el.textContent=["monthly","extra_calendar"].includes(el.dataset.shop)?money(v):v});
   document.querySelectorAll("[data-trial]").forEach(el=>el.textContent=price.trial_days);
   document.querySelectorAll("[data-ai]").forEach(el=>el.textContent=price.free_ai_monthly);
   document.querySelectorAll("[data-books-wait]").forEach(el=>el.hidden=!!price.books_available);
