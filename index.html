@@ -611,8 +611,8 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);fo
     <div class="eyebrow" style="margin:28px 0 10px">For your business</div>
     <div class="grid3">
       <div class="panel feature"><div class="tag">Business Connect · keep QuickBooks</div><div class="price"><span data-p="business_connect" data-mo>$39</span> <small>/ business / mo</small></div><p>Your bank matched to QuickBooks with differences flagged, a month-end readiness score and a free seat for your accountant. Each extra business <span data-x="business_connect">$15</span> / mo.</p></div>
-      <div class="panel"><div class="tag">Business Books · BlackWise is your books</div><div class="price"><span data-p="business_books" data-mo>$79</span> <small data-u>/ mo</small></div><p>Replaces QuickBooks: the ledger, invoicing, bills, reports and 1099 tracking, for up to 3 users plus your accountant.<span data-xl="business_books"> Each extra business <span data-x="business_books">$29</span> / mo.</span></p><p data-books-wait><strong>Coming soon.</strong> <a href="#waitlist" data-go="home" data-scroll="waitlist">Join the Books waitlist</a></p></div>
-      <div class="panel"><div class="tag">Books Pro · several businesses</div><div class="price"><span data-p="business_books_pro" data-mo>$119</span> <small data-u>/ mo</small></div><p>Everything in Business Books, plus classes, projects and consolidated reporting. Every business you own is included.</p><p data-books-wait><strong>Coming soon.</strong> <a href="#waitlist" data-go="home" data-scroll="waitlist">Join the Books waitlist</a></p></div>
+      <div class="panel"><div class="tag">Business Books · BlackWise is your books</div><div class="price"><span data-p="business_books" data-mo>$79</span> <small data-u>/ mo</small></div><p>Replaces QuickBooks: the ledger, invoicing, bills, reports and 1099 tracking, for up to 3 users plus your accountant.<span data-xl="business_books"> Each extra business <span data-x="business_books">$30</span> / mo.</span></p><p data-books-wait><strong>Coming soon.</strong> <a href="#waitlist" data-go="home" data-scroll="waitlist">Join the Books waitlist</a></p></div>
+      <div class="panel"><div class="tag">Books Pro · classes and several businesses</div><div class="price"><span data-p="business_books_pro" data-mo>$119</span> <small data-u>/ mo</small></div><p>Everything in Business Books, plus classes, projects and consolidated reporting across your businesses.<span data-xl="business_books_pro"> Each extra business <span data-x="business_books_pro">$40</span> / mo.</span></p><p data-books-wait><strong>Coming soon.</strong> <a href="#waitlist" data-go="home" data-scroll="waitlist">Join the Books waitlist</a></p></div>
     </div>
     <div class="eyebrow" style="margin:28px 0 10px">For barbers, tattoo shops and salons</div>
     <div class="grid2">
@@ -1100,7 +1100,7 @@ render();dash("mine");pane("dashPane");
 /* ---------- pricing (from the app's plan catalog) ---------- */
 // Fallback until the server answers (same as the catalog's list prices, Books hidden).
 let price={trial_days:14,free_ai_monthly:20,books_available:false,plans:{personal:{monthly:8.99,annual:79},side_hustle:{monthly:17.99,annual:159},
-  business_connect:{monthly:39,annual:null,extra_entity:15},business_books:{monthly:79,annual:null,extra_entity:29},business_books_pro:{monthly:119,annual:null}}},year=false;
+  business_connect:{monthly:39,annual:null,extra_entity:15},business_books:{monthly:79,annual:null,extra_entity:30},business_books_pro:{monthly:119,annual:null,extra_entity:40}}},year=false;
 const money=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
 function bill(y){
   year=y;$("bMonth").setAttribute("aria-pressed",!y);$("bYear").setAttribute("aria-pressed",y);
