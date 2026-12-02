@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0D0B">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="BlackWise helps accountants close every client's month in one place, and gives their clients one app for personal and business money.">
+<meta name="description" content="BlackWise: personal and business finance in one app. Get Wise. Stay in the Black.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -67,6 +67,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:col
 .eyebrow{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;margin:14px 0 18px}
 .hero-band .wise{color:var(--screen-green)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* rotating headline: every question sits in the same grid cell, so the box is always as tall as the longest one and nothing below it moves */
+.hero h1.rot{font-size:clamp(2.4rem,5.2vw,4rem)}
+.rot-box{display:grid}
+.rot-q{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(.25em);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.rot-q[hidden]{display:block}
+.rot-q.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .lede{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 26px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .asks{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
@@ -281,13 +288,13 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);fo
 <div class="view" data-view="home">
   <section class="hero-band"><div class="wrap hero">
     <div>
-      <div class="eyebrow">For accountants with small-business clients</div>
-      <h1>Close every client's month in one place.</h1>
-      <p class="lede">BlackWise checks each client's QuickBooks against the bank, lines up what needs your review, and lets you send questions back in the app. Your seat is free when a client invites you.</p>
+      <div class="eyebrow">All-in-one finance, personal + business</div>
+      <h1 class="rot"><span class="sr-only">Personal and business money questions, answered in plain words.</span><span class="rot-box" id="rot" aria-hidden="true"><span class="rot-q" data-s="million">How can I make my first $1 million?</span><span class="rot-q" data-s="okay" hidden>Am I going to be okay?</span><span class="rot-q" data-s="runway" hidden>How long until I run out of cash?</span><span class="rot-q" data-s="car" hidden>Can I afford this car?</span><span class="rot-q" data-s="scorp" hidden>Should I elect S-corp?</span><span class="rot-q" data-s="friends" hidden>Can I go hang out with my friends?</span><span class="rot-q" data-s="hire" hidden>Can I hire my first employee?</span><span class="rot-q" data-s="loan" hidden>When will my loans be gone?</span></span></h1>
+      <p class="lede">Simple money tools for students, young adults and small business owners. See what you can spend today, what to put away for taxes, and how long your cash will last, in plain words.</p>
       <div class="ctas">
-        <a class="btn btn-green" href="https://app.blackwiseai.com/sign-in?mode=signup">Join as an advisor</a>
-        <a class="btn btn-line" href="https://app.blackwiseai.com/demo/cpa">Try the CPA demo</a>
-        <a class="btn btn-line" href="#who" data-scroll="who">Not an accountant? Start here</a>
+        <a class="btn btn-green" href="https://app.blackwiseai.com/sign-in?mode=signup">Start free</a>
+        <a class="btn btn-line" href="#features" data-go="features">See what's inside</a>
+        <a class="btn btn-line" href="#who" data-scroll="who">Try a demo</a>
       </div>
       <div class="asks-label">Ask BlackWise · pick a question, the phone answers live</div>
       <div class="asks" id="asks">
@@ -629,8 +636,8 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);fo
 <div class="view" data-view="advisors" hidden>
   <section class="hero-band"><div class="wrap" style="padding-block:56px 48px">
     <div class="eyebrow">For CPAs, bookkeepers and advisors</div>
-    <h1 style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin:14px 0 18px;max-width:16em">Your clients' numbers, ready when you are.</h1>
-    <p class="lede">When a client invites you, your seat is free. You see only the part they share, send questions back in the app, and close the month in one place.</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin:14px 0 18px;max-width:16em">Close every client's month in one place.</h1>
+    <p class="lede">BlackWise checks each client's QuickBooks against the bank, lines up what needs your review, and lets you send questions back in the app. Your seat is free when a client invites you, and you see only the part they share.</p>
     <div class="ctas">
       <a class="btn btn-green" href="https://app.blackwiseai.com/sign-in?mode=signup">Join as an advisor</a>
       <a class="btn btn-line" href="https://app.blackwiseai.com/demo/cpa">Try the CPA demo</a>
@@ -1097,6 +1104,19 @@ $("wsB").onclick=()=>pick(S[cur].ws==="B"?cur:"million");
 function setAI(on){ai=on;["aiSwitch","aiSwitch2"].forEach(id=>$(id).setAttribute("aria-checked",on));$("aiLabel2").textContent=on?"AI Agent is on":"AI Agent is off. Scenarios still work.";render()}
 $("aiSwitch").onclick=()=>setAI(!ai);$("aiSwitch2").onclick=()=>setAI(!ai);
 render();dash("mine");pane("dashPane");
+
+/* rotating home headline: one question every 3.5s, pauses on hover/focus, when the tab is hidden,
+   and for people who ask for less motion; picking a question below shows it up top and stops the rotation */
+(function(){
+  const qs=[...document.querySelectorAll("#rot .rot-q")],box=$("rot").closest("h1");let i=0,held=false,stopped=false;
+  const show=n=>{qs.forEach((q,k)=>{const on=k===n;q.hidden=false;q.classList.toggle("on",on)});i=n};
+  show(0);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  ["mouseenter","focusin"].forEach(e=>box.addEventListener(e,()=>held=true));
+  ["mouseleave","focusout"].forEach(e=>box.addEventListener(e,()=>held=false));
+  setInterval(()=>{if(!held&&!stopped&&!document.hidden)show((i+1)%qs.length)},3500);
+  $("asks").addEventListener("click",e=>{const b=e.target.closest(".ask"),n=b&&qs.findIndex(q=>q.dataset.s===b.dataset.s);if(n>=0){stopped=true;show(n)}});
+})();
 
 /* ---------- pricing (from the app's plan catalog) ---------- */
 // Fallback until the server answers (same as the catalog's list prices, Books hidden).
