@@ -255,6 +255,12 @@ input[type=email],input[type=password],input[type=text],select{width:100%;paddin
 .prose blockquote{margin:26px 0;padding:4px 0 4px 18px;border-left:3px solid var(--green);font-size:1.25rem;font-weight:600;line-height:1.35;color:var(--ink)}
 .prose .sig{margin-top:26px;color:var(--ink);font-weight:700}
 .prose .sig span{display:block;font-weight:500;color:var(--muted);font-size:.92rem}
+.prose .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0 8px}
+.prose .person{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px}
+.prose .person h3{margin:0}
+.prose .person .role{margin:2px 0 10px;color:var(--muted);font-size:.92rem}
+.prose .person ul{margin:0;padding-left:18px}
+.prose .person .quote{font-style:italic}
 
 footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);font-size:.9rem}
 .foot{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
@@ -844,29 +850,36 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);fo
   <div class="wrap prose">
     <div class="eyebrow">About</div>
     <h1>Making complex money simple.</h1>
-    <p class="lede">BlackWise is one place for your business money and your own. It was built inside an accounting firm, by someone who got tired of watching good people make big decisions without seeing the math.</p>
+    <p class="lede">BlackWise is one place for your business money and your own. It is built by a team of accountants, technologists and finance people who got tired of watching good people make big decisions without seeing the math.</p>
 
-    <h2>A note from the founder</h2>
-    <p>I'm Jordan Lee. I have spent my career on two things most people keep apart: finance, and the systems that carry it.</p>
-    <p>My background is in finance and information science, with a master's in financial analysis, and my work has been as an accountant, a consultant and a fractional CFO for nonprofits, founders and businesses from growing to late stage. The lesson that has stayed with me through all of it was not a formula. It was that every business is a set of systems inside other systems, and money is the thread running through all of them. Pull one thread and something moves somewhere else, often at the kitchen table.</p>
+    <h2>Our story</h2>
+    <p>BlackWise started with our founder, Jordan Lee, and a career spent on two things most people keep apart: finance, and the systems that carry it. As an accountant, consultant and fractional CFO for nonprofits, founders and growing businesses, he kept learning the same lesson. Every business is a set of systems inside other systems, and money is the thread running through all of them. Pull one thread and something moves somewhere else, often at the kitchen table.</p>
 
     <h2>It started with small tools</h2>
-    <p>Long before BlackWise had a name, I was building small tools that each answered one real question. A calculator that showed employees the full value of their compensation, not just the paycheck. A time tracker for independent contractors. A loan schedule that shows how much of every payment goes to interest, because I have always believed you deserve to see that number before you sign.</p>
-    <p>None of them were big. Each one made something complicated feel plain, and that feeling is what I kept chasing.</p>
+    <p>Long before BlackWise had a name, it was a set of small tools that each answered one real question. A calculator that showed employees the full value of their compensation, not just the paycheck. A time tracker for independent contractors. A loan schedule that shows how much of every payment goes to interest, because you deserve to see that number before you sign.</p>
+    <p>None of them were big. Each one made something complicated feel plain, and that feeling is what we kept chasing.</p>
 
     <h2>Then came the firm</h2>
-    <p>In 2021 I started JMM Group to do accounting, finance and tax work for people who rarely get a finance team of their own: founders, nonprofits, side hustlers and owners who have been underserved for a long time. I called the job being a financial quarterback. Most days it was closer to stress reliever.</p>
-    <p>Starting my own business taught me the idea everything here is built on: the entity and the self are two different things. Your business is not you. It has its own money, its own obligations and its own future. The moment the two blur together, you stop seeing either one clearly.</p>
-    <p>Then I watched owner after owner wrestle with the same thing. The business account and the personal account were tangled. The books said one thing, the bank said another, and the question that mattered lived in the gap between them.</p>
+    <p>In 2021 Jordan started JMM Group to do accounting, finance and tax work for people who rarely get a finance team of their own: founders, nonprofits, side hustlers and owners who have been underserved for a long time. The job was being a financial quarterback. Most days it was closer to stress reliever.</p>
+    <p>Running a business taught us the idea everything here is built on: the entity and the self are two different things. Your business is not you. It has its own money, its own obligations and its own future. The moment the two blur together, you stop seeing either one clearly.</p>
+    <p>Then we watched owner after owner wrestle with the same thing. The business account and the personal account were tangled. The books said one thing, the bank said another, and the question that mattered lived in the gap between them.</p>
     <blockquote>"What is safe to take home this month?"</blockquote>
-    <p>No app answered it. The answer lived in my spreadsheets, and it only reached the clients I had hours for.</p>
+    <p>No app answered it. The answer lived in spreadsheets, and it only reached the clients there were hours for.</p>
 
     <h2>Why BlackWise</h2>
     <p>BlackWise is those spreadsheets, and those client conversations, turned into something anyone can open. Your business money and your own, in one place, each in its own lane. Seeing them side by side is how you keep them apart. Every number shows its formula. The professionals you trust can be invited in, on your terms. Nothing is a black box.</p>
-    <p>I also believe something bigger. In a capitalist system, everyone should own a business, built on whatever they are passionate about or called to do. BlackWise is the avenue I am building to help you get there, from your first side hustle to your first hundred employees.</p>
+    <p>We also believe something bigger. In a capitalist system, everyone should own a business, built on whatever they are passionate about or called to do. BlackWise is the avenue to get there, from your first side hustle to your first hundred employees.</p>
     <p>The name is the goal: get wise, stay in the black. The mark is a Sankofa, a symbol that means "go back and get it." Look at where your money has been, so you can decide where it goes next.</p>
-    <p>It has been a journey, and I am still on it. Still studying, still building, still serving clients. If BlackWise takes one money worry off your plate, the journey was worth it.</p>
-    <p class="sig">Jordan Lee<span>Founder, BlackWise · Owner, JMM Group</span></p>
+    <p>It has been a journey, and we are still on it. Still building, still serving clients. If BlackWise takes one money worry off your plate, the journey was worth it.</p>
+
+    <h2>The team</h2>
+    <p>BlackWise brings together accounting, technology, payments and capital experience, so the tools you use are built by people who have done the work.</p>
+    <div class="team">
+      <div class="person"><h3>Jordan Lee</h3><p class="role">Founder, BlackWise · Owner, JMM Group</p><p>Accountant, consultant and fractional CFO for nonprofits, founders and growing businesses. Built the small tools that became BlackWise and still serves clients through JMM Group every day.</p></div>
+      <div class="person"><h3>C. Eric Lee</h3><p class="role">Founder &amp; Managing Principal, HYLUN Technology Partners</p><ul><li>30+ years in technology and operations leadership across CTO, COO and technical program roles</li><li>Former enterprise technology leader in Financial Wellness at KeyBank and SECU Maryland</li><li>Leading development of a merchant payments platform</li></ul></div>
+      <div class="person"><h3>Mic Johns</h3><p class="role">Managing Member, HYLUN Capital</p><ul><li>25+ years in venture investing, capital formation and financial services transactions</li><li>Negotiated $190M in institutional fund capital; former corporate venture Principal and lead investor in fintech</li><li>Bank M&amp;A and regulatory work: a $6.5M raise to acquire $60M in banking assets and an FDIC de novo charter approval</li><li>Structured $100M+ in financings, mezzanine debt and M&amp;A across financial services, technology and real estate</li></ul></div>
+      <div class="person"><h3>Dainen Brass, CPA</h3><p class="role">Tax strategy and compliance</p><p>A licensed Certified Public Accountant who specializes in tax strategy and compliance, with personal ventures in real estate. Known for a big-picture approach and a commitment to client success, he delivers tailored solutions that fit each client's goals.</p><p class="quote">"My focus is to offer clients nuanced insights and broader financial planning."</p></div>
+    </div>
 
     <h2>What we believe</h2>
     <ul><li>Entity and self are separate. Your money should show it.</li><li>Everyone should own a business built on what they are called to do.</li><li>Transparency first. You should see what you pay in interest, taxes and fees.</li><li>Education and tools belong together.</li><li>AI should help, never decide, and it should always have an off switch.</li></ul>
