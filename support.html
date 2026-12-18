@@ -8,43 +8,94 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0D0B">
-<meta name="description" content="Get help with BlackWise: contact support, connect or disconnect accounts, turn AI off and delete your account.">
+<meta name="description" content="Get help with BlackWise: contact support, fix bank and QuickBooks connections, billing questions, turn AI off, reset two-step verification and delete your account.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap">
 <link rel="stylesheet" href="/legal.css">
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="/">Black<span class="wise">Wise</span></a>
-  <nav aria-label="Legal"><a href="/support" aria-current="page">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">Home</a></nav>
+  <nav aria-label="Help"><a href="/docs">Docs</a><a href="/support" aria-current="page">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">Home</a></nav>
 </div></header>
 
-<main class="wrap">
-<h1>Support</h1>
+<main class="wrap doc">
+<h1 id="top">Support</h1>
 <p class="meta">We answer every message, usually within two business days.</p>
 
-<p class="note"><strong>Need help?</strong> Email <a href="mailto:info@blackwiseai.com?subject=BlackWise%20support">info@blackwiseai.com</a>. Tell us what you were doing, what you expected and what happened. Please never send passwords, full account numbers or authenticator codes.</p>
+<p class="note"><strong>Need help?</strong> Email <a href="mailto:info@blackwiseai.com?subject=BlackWise%20support">info@blackwiseai.com</a>. Tell us what you were doing, what you expected and what happened, and which workspace it was in. A screenshot helps. Please never send passwords, full account numbers or authenticator codes.</p>
 
-<h2 id="connect">Connecting a bank</h2>
+<p>Working with an accountant or advisor in BlackWise? They can often answer questions about your books fastest. Open Get help in the app to reach them. Learning how something works? Start with the <a href="/docs">BlackWise docs</a>.</p>
+
+<ul class="cards" aria-label="Common topics">
+  <li><a href="#connect"><strong>Bank connections</strong><span>Connect, reconnect or fix missing transactions.</span></a></li>
+  <li><a href="#quickbooks"><strong>QuickBooks</strong><span>Connect, reconnect or disconnect.</span></a></li>
+  <li><a href="#billing"><strong>Billing</strong><span>Plans, charges and cancelling.</span></a></li>
+  <li><a href="#mfa"><strong>Sign-in and security</strong><span>Two-step verification and lost devices.</span></a></li>
+  <li><a href="#ai"><strong>AI settings</strong><span>Turn the AI Agent off.</span></a></li>
+  <li><a href="#delete"><strong>Your data</strong><span>Deleting your account and how long it takes.</span></a></li>
+</ul>
+
+<h2 id="connections">Bank and card connections</h2>
+<h3 id="connect">Connecting a bank</h3>
 <p>Go to Settings, then Connections, and choose Connect a bank. You sign in on Plaid's secure screen, and BlackWise never sees your bank password. Connecting a bank needs two-step verification, so the app asks you to set up an authenticator app first if you haven't.</p>
 
-<h2 id="disconnect">Disconnecting an account</h2>
+<h3 id="reconnect">My bank says to sign in again</h3>
+<p>Banks ask you to confirm the connection from time to time, often after a password change or every few months. In Connections, choose Sign in again (or Reconnect) next to that bank. Nothing is lost while it waits. New transactions arrive once you sign back in.</p>
+
+<h3 id="missing">Transactions are missing or late</h3>
+<ul>
+  <li>Choose Sync now in Connections. Some banks take a day or two to send new transactions, and pending charges can change before they post.</li>
+  <li>Check that the bank doesn't need you to sign in again.</li>
+  <li>If your bank can't connect at all, use Upload a statement instead.</li>
+  <li>Still missing after two business days? Email us the bank name and the date of a missing transaction. Don't send the account number.</li>
+</ul>
+
+<h3 id="duplicates">I see the same transaction twice</h3>
+<p>This can happen when the same account is connected twice, or a statement upload overlaps a connected bank. BlackWise flags likely duplicates for you to review. If one keeps coming back, email us and we'll look.</p>
+
+<h3 id="disconnect">Disconnecting an account</h3>
 <p>Go to Settings, then Connections, and choose Disconnect next to the account. We stop pulling data right away and delete the access token. You can also remove BlackWise at <a href="https://my.plaid.com">my.plaid.com</a>.</p>
+<p class="top"><a href="#top">Back to top</a></p>
 
-<h2 id="ai">Turning AI off</h2>
-<p>AI features are optional. Turn them off for any workspace in Settings. When AI is off, nothing from that workspace is sent to our AI provider.</p>
+<h2 id="quickbooks">QuickBooks</h2>
+<p>Only the workspace owner can connect QuickBooks Online. Go to Settings, then Connections, and choose Connect QuickBooks. Other members see a button to ask the owner.</p>
+<p>If QuickBooks asks you to sign in again, choose Sign in again in Connections. If you disconnected BlackWise from inside QuickBooks, connect it again from Connections whenever you're ready. Your QuickBooks books are never changed by disconnecting.</p>
+<p class="top"><a href="#top">Back to top</a></p>
 
-<h2 id="household">Family sharing</h2>
-<p>Open Family from your Personal dashboard to invite someone, choose who sees each account, or leave. Answers to common questions, like what stays private and how partial sharing works, are on our <a href="/#households">family FAQ</a>.</p>
-<h2 id="mfa">Lost your authenticator</h2>
+<h2 id="billing">Plans and billing</h2>
+<ul>
+  <li><strong>See or change your plan</strong> on the Your plan screen in the app. Plans and prices are on our <a href="/#pricing">pricing page</a>.</li>
+  <li><strong>Cancel</strong> from the same screen, or email us and we'll do it for you.</li>
+  <li><strong>A charge you don't recognize?</strong> Email us the date and amount. Never send your card number.</li>
+  <li><strong>Accountants and advisors</strong> invited by a client use BlackWise free.</li>
+</ul>
+<p class="top"><a href="#top">Back to top</a></p>
+
+<h2 id="account">Sign-in, security and AI</h2>
+<h3 id="mfa">Lost your authenticator</h3>
 <p>Email us from the address on your account. We verify your identity before we reset two-step verification.</p>
 
-<h2 id="delete">Deleting your account</h2>
+<h3 id="ai">Turning AI off</h3>
+<p>AI features are optional. Turn them off for any workspace in Settings. When AI is off, nothing from that workspace is sent to our AI provider.</p>
+
+<h3 id="household">Family sharing</h3>
+<p>Open Family from your Personal dashboard to invite someone, choose who sees each account, or leave. Answers to common questions, like what stays private and how partial sharing works, are on our <a href="/#households">family FAQ</a>.</p>
+
+<h3 id="advisor-access">Removing an accountant or advisor</h3>
+<p>You stay in charge of who sees your workspace. Remove an advisor, or change what they can see, from the People list on the Account tab. Email us if you can't find them there.</p>
+
+<h3 id="security-report">Report a security concern</h3>
+<p>If you think someone else got into your account, or you found a security problem, email <a href="mailto:info@blackwiseai.com?subject=Security%20concern">info@blackwiseai.com</a> with "Security" in the subject. We look at these first.</p>
+<p class="top"><a href="#top">Back to top</a></p>
+
+<h2 id="data">Your data</h2>
+<h3 id="delete">Deleting your account</h3>
 <p>Go to Settings and choose Delete account. This removes your workspaces, connections and data. We finish deleting within 30 days, as our <a href="/privacy#retention">Privacy Policy</a> explains. You can also email us to ask for deletion.</p>
 
-<h2 id="advice">About the numbers</h2>
+<h3 id="advice">About the numbers</h3>
 <p>BlackWise is an educational tool. It is not investment, tax or legal advice, so check important decisions with a qualified professional.</p>
 </main>
 
-<footer><div class="wrap">BlackWise gives you education and tools. It is not tax, legal, or investment advice. © 2026 BlackWise LLC. · <a href="/disclosures">Disclosures</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></div></footer>
+<footer><div class="wrap">BlackWise gives you education and tools. It is not tax, legal, or investment advice. © 2026 BlackWise LLC. · <a href="/docs">Docs</a> · <a href="/disclosures">Disclosures</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></div></footer>
 </body>
 </html>
