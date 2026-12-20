@@ -137,12 +137,12 @@
 <p class="top"><a href="#top">Back to top</a></p>
 
 <h2 id="claude">BlackWise in Claude</h2>
-<p>You can connect BlackWise to your own Claude account, the AI assistant made by Anthropic, and ask Claude questions about your BlackWise numbers. It's optional and free on every BlackWise plan. Claude can read. It can't change anything in BlackWise or move money.</p>
+<p>You can connect BlackWise to your own Claude account, the AI assistant made by Anthropic, and ask Claude questions about your BlackWise numbers. It's optional and free on every BlackWise plan. Claude can read, and add a few things you can undo. It can't send, pay, delete or move money.</p>
 <h3 id="claude-connect">Connect</h3>
 <ol>
   <li>In BlackWise, open Settings, then Connected accounts, and choose <strong>Connect</strong> on the Claude tile. Or, in Claude, open Connectors and add BlackWise with the address <code>https://api.blackwiseai.com/mcp</code>.</li>
   <li>Sign in to BlackWise when Claude sends you there.</li>
-  <li>Pick the workspaces Claude may read, then choose <strong>Allow</strong>.</li>
+  <li>Pick the workspaces Claude may use, then choose <strong>Allow</strong>.</li>
 </ol>
 <p>You need a BlackWise account and a Claude account. An accountant or advisor can add a client's workspace only after the owner approves it in BlackWise.</p>
 <h3 id="claude-ask">Things to ask</h3>
@@ -152,6 +152,8 @@
   <li>"What does my cash flow look like over the next 60 days?"</li>
   <li>"How much should I be setting aside for taxes?"</li>
   <li>"Show my business profit and loss for the last 6 months, and which invoices are still open."</li>
+  <li>"I spent $40 cash at the farmers market today. Add it under groceries."</li>
+  <li>"Make a draft invoice to Riley for 2 hours of design at $150."</li>
 </ul>
 <h3 id="claude-reads">What Claude can read</h3>
 <ul>
@@ -165,13 +167,21 @@
   <li><strong>Invoices and bills</strong>: what is open, for a business.</li>
 </ul>
 <p>Numbers come from your last sync, so Claude tells you the date they are from. Claude never gets passwords, bank sign-ins, Social Security numbers, tax documents, uploaded files, email addresses or more than the last 4 digits of an account. Accounts and transactions you hid in BlackWise are not sent. If AI is off for a workspace, Claude can't read it.</p>
+<h3 id="claude-adds">What Claude can add</h3>
+<ul>
+  <li><strong>A cash purchase or income</strong>: typed into your own Personal workspace, for money no linked bank shows.</li>
+  <li><strong>A purchase's category</strong>: moves one bank purchase to another budget category.</li>
+  <li><strong>A draft invoice</strong>: saved as a draft for a business. It is not sent. You review and send it.</li>
+  <li><strong>A bill</strong>: entered for a business and marked Needs approval, so nobody can pay it until a person approves it.</li>
+</ul>
+<p>Claude asks before it adds anything. Each addition is tagged Added by Claude in the activity log and shows in Settings, then Connected apps, under Changes by Claude, with <strong>Undo</strong>. Claude can add only where you could add it yourself in BlackWise, and only while AI is on for that workspace. It can't send invoices, pay bills, delete anything, move money or change QuickBooks.</p>
 <h3 id="claude-off">Turn it off</h3>
 <p>In BlackWise, open Settings, then Connected apps, and choose <strong>Disconnect</strong>. You can also remove BlackWise in Claude. It stops on the next request. What Claude already read stays in your Claude conversation, under your own agreement with Anthropic. See the <a href="/privacy">Privacy Policy</a>.</p>
 <h3 id="claude-help">If something goes wrong</h3>
 <ul>
   <li><strong>"AI is off for this workspace"</strong>: the owner can turn AI on in Settings.</li>
   <li><strong>"This connection has ended"</strong>: connect BlackWise again in Claude.</li>
-  <li><strong>A daily limit message</strong>: each person gets a set number of reads a day. It resets the next day.</li>
+  <li><strong>A daily limit message</strong>: each person gets a set number of requests a day. It resets the next day.</li>
   <li><strong>Old numbers</strong>: open BlackWise and sync, then ask again.</li>
 </ul>
 <p>Still stuck? Email <a href="mailto:info@blackwiseai.com">info@blackwiseai.com</a>. BlackWise gives education and planning help, not tax, legal or investment advice.</p>
