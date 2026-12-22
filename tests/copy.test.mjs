@@ -13,8 +13,8 @@ const section = (id) => {
 };
 const LINES = [
   "AI when you want it, off when you don't.",
-  'Your accountant is in the app, not a chatbot.',
-  'Keep your bank. We watch your books against it.',
+  'Your trusted accountants, financial and investment advisors are with you on one platform.',
+  'Your personal and business finances in one app, kept separate.',
 ];
 
 test('the three lines are on the home page once each, in the supporting section', () => {
