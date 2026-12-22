@@ -14,6 +14,12 @@ test('the section covers bank links, two-step sign-in, AI and the activity log',
   for (const t of ['Read-only bank links', 'Two-step sign-in', 'AI is off until you turn it on', 'Activity log']) assert.ok(band.includes(t), t);
 });
 
+test('Plaid and Stripe are named for what each one does, never as partners', () => {
+  const row = band.slice(band.indexOf('Secured with'));
+  for (const t of ['through Plaid, so BlackWise never sees your bank password', 'never sees or stores your card number']) assert.ok(row.includes(t), t);
+  assert.ok(!/partner|endorse/i.test(band));
+});
+
 test('no certification is claimed', () => {
   assert.ok(!/SOC ?2|ISO ?27001|PCI|certified|bank-level/i.test(band));
 });

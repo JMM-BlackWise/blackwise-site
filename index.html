@@ -219,6 +219,7 @@ section.band{padding-block:72px;border-top:1px solid var(--line);scroll-margin-t
 .who .go{margin-top:auto;font-weight:700;color:var(--green);text-decoration:none}
 .who .go::after{content:"\00a0→"}  /* no-break space: the arrow stays on the line with the last word */
 .who .go.try{margin-top:6px;font-weight:600}  /* demo links (app /demo/...): view-only, made-up numbers */
+.secured-head{margin:28px 0 12px}
 .simple-line{margin-top:22px;padding:14px 18px;border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 10px 10px 0;max-width:46em}
 .steps-list{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .steps-list li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
@@ -556,10 +557,15 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);fo
         <p>BlackWise reads your accounts so it can add them up. You decide who else sees them.</p>
       </div>
       <div class="grid2">
-        <div class="panel"><div class="tag">Read-only bank links</div><h3>We can look, not move money</h3><p>You sign in to your bank through Plaid, so BlackWise never sees your bank password. The link can't send or withdraw money.</p></div>
+        <div class="panel"><div class="tag">Read-only bank links</div><h3>We can look, not move money</h3><p>A bank link lets BlackWise read your balances and transactions. It can't send or withdraw money.</p></div>
         <div class="panel"><div class="tag">Two-step sign-in</div><h3>A code before anything connects</h3><p>You need an authenticator app code before you can link a bank or QuickBooks.</p></div>
         <div class="panel"><div class="tag">Your permission first</div><h3>AI and QuickBooks changes are your call</h3><p>AI is off until you turn it on. BlackWise changes your QuickBooks only if the owner allows it.</p></div>
         <div class="panel"><div class="tag">Activity log</div><h3>See who did what, and when</h3><p>Owners can check sign-ins, invites, changes and advisor views, and remove someone's access at any time.</p></div>
+      </div>
+      <h3 class="secured-head">Secured with</h3>
+      <div class="grid2">
+        <div class="panel"><div class="tag">Bank sign-ins</div><h3>Plaid</h3><p>You sign in to your bank through Plaid, so BlackWise never sees your bank password. <a href="https://plaid.com/safety/" rel="noopener">How Plaid protects you</a></p></div>
+        <div class="panel"><div class="tag">Card payments</div><h3>Stripe</h3><p>When you pay by card on our website, Stripe handles it. BlackWise never sees or stores your card number. <a href="https://stripe.com/security" rel="noopener">Security at Stripe</a></p></div>
       </div>
       <p class="simple-line">Your data is encrypted in transit and at rest. <a href="/privacy#security">Read our security policy</a> or <a href="/support#security-report">report a concern</a>.</p>
     </div>
