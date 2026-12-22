@@ -9,9 +9,9 @@ const html = read('index.html');
 const from = html.indexOf('id="security"');
 const band = html.slice(from, html.indexOf('</section>', from));
 
-test('the section covers bank links, two-step sign-in, AI and the activity log', () => {
+test('the section covers bank links that cannot move money, two-step sign-in, AI and the activity log', () => {
   assert.ok(from > 0);
-  for (const t of ['Read-only bank links', 'Two-step sign-in', 'AI is off until you turn it on', 'Activity log']) assert.ok(band.includes(t), t);
+  for (const t of ["The link can't send or withdraw money", 'Two-step sign-in', 'AI is off until you turn it on', 'Activity log']) assert.ok(band.includes(t), t);
 });
 
 test('Plaid and Stripe are named for what each one does, never as partners', () => {
