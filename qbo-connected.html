@@ -31,7 +31,7 @@ const msgs = {
 const params = new URLSearchParams(location.search);
 const status = params.get("status");
 // Other sign-ins land here too (?app=hubspot|intacct): name that app, never QuickBooks.
-const other = { hubspot: "HubSpot", intacct: "Sage Intacct" }[params.get("app")];
+const other = { hubspot: "HubSpot", intacct: "Sage Intacct", stripe: "Stripe" }[params.get("app")];
 if (other) {
   document.title = other + " Connection · BlackWise";
   msgs.connected = [other + " is connected", "Your " + other + " account is now connected to BlackWise. Go back to BlackWise to see it."];
