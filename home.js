@@ -26,6 +26,9 @@ const hEl=h&&!views.some(v=>v.dataset.view===h)&&document.getElementById(h),hVie
 hView?show(hView.dataset.view,h):show(h||"home"); // #firm-paid etc. open their page, then scroll
 
 /* ---------- live phone scenarios (sample numbers) ---------- */
+// Avery's student loan, the same on the dashboard, the Debt tab and the loan question
+const DEBT={bal:22136,rate:.055,min:310};
+const NOW=new Date(),monthsOut=n=>new Date(NOW.getFullYear(),NOW.getMonth()+n,1);
 const pmt=(rate,n,pv)=>rate===0?pv/n:pv*rate/(1-Math.pow(1+rate,-n));
 const S={
   car:{ws:"P",q:"Can I afford this car?",label:"Car price",min:10000,max:80000,step:1000,val:32000,fmt:usd,
@@ -35,13 +38,13 @@ const S={
         rows:[["Down payment",usd(down)],["Payment + insurance",usd(pay+ins)],["Share of $6,000 gross",(share*100).toFixed(1)+"%"]],
         coach:share<=.10?"Nice. Car costs stay under 10% of your gross income, so your savings goal is safe.":"Try a price near "+usd(v*.10/share)+" or a bigger down payment to get back under 10% of income.",
         formula:"payment = r·L ÷ (1 − (1+r)^−48), guardrail: (payment + insurance) ≤ 10% of gross income"}}},
-  loan:{ws:"P",q:"When are my student loans gone?",label:"Monthly payment",min:350,max:1500,step:25,val:500,fmt:usd,
-    run(v){const bal=32000,r=.055/12;let b=bal,m=0,int=0;while(b>0&&m<600){const i=b*r;int+=i;b=b+i-v;m++}
-      const base=Math.log(1-bal*r/350)/-Math.log(1+r);const saved=Math.max(0,Math.round(base-m));
-      const d=new Date(2026,10+m,1);
-      return{big:d.toLocaleString("en-US",{month:"short",year:"numeric"}),sub:"debt-free date · $32,000 at 5.5%",
+  loan:{ws:"P",q:"When are my student loans gone?",label:"Monthly payment",min:310,max:1500,step:10,val:410,fmt:usd,
+    run(v){const bal=DEBT.bal,r=DEBT.rate/12;let b=bal,m=0,int=0;while(b>0&&m<600){const i=b*r;int+=i;b=b+i-v;m++}
+      const base=Math.log(1-bal*r/DEBT.min)/-Math.log(1+r);const saved=Math.max(0,Math.round(base-m));
+      const d=monthsOut(m);
+      return{big:d.toLocaleString("en-US",{month:"short",year:"numeric"}),sub:"debt-free date · $22,136 at 5.5%",
         verdict:m<=60?["v-good",m+" months to go"]:m<=120?["v-warn",m+" months to go"]:["v-bad",m+" months to go"],
-        rows:[["Total interest",usd(int)],["Months saved vs $350/mo",String(saved)],["Payoff time",(m/12).toFixed(1)+" years"]],
+        rows:[["Total interest",usd(int)],["Months saved vs $310/mo",String(saved)],["Payoff time",(m/12).toFixed(1)+" years"]],
         coach:"Every extra $100 a month moves your date up. At "+usd(v)+" you finish "+saved+" months sooner than the minimum.",
         formula:"month by month: balance = balance × (1 + 5.5%/12) − payment, until balance ≤ 0"}}},
   million:{ws:"B",q:"How can I make my first $1 million?",fmt:usd,
@@ -70,7 +73,7 @@ const S={
         coach:(m.name.startsWith("Real estate")?"You'd need "+units+" doors earning "+usd(v)+" each. Most investors get there over years, one property at a time. ":"At "+usd(v)+" you need about "+Math.ceil(units/12).toLocaleString("en-US")+" new "+m.unit+" a month. ")+(isFinite(needProfit)?"To keep $1M after "+m.costNote+", you'd need about "+needProfit.toLocaleString("en-US")+".":"Raise your price first: each sale costs more than it earns.")+" Typical margin for this type: "+m.typical+".",
         formula:m.unit+" needed = $1,000,000 ÷ price; expenses = "+(m.cogs*100)+"% cost of sales + "+usd(m.cac)+" to win each + "+usd(m.fixed)+" fixed (sample "+m.name.toLowerCase()+" model)"}}},
   runway:{ws:"B",q:"How long until my business runs out of cash?",label:"Income coming in each month",min:0,max:30000,step:500,val:0,fmt:usd,
-    run(v){const cash=60000,exp=18000,burn=exp-v,m=burn>0?cash/burn:Infinity,d=new Date(2026,9+Math.floor(isFinite(m)?m:0),1);
+    run(v){const cash=60000,exp=18000,burn=exp-v,m=burn>0?cash/burn:Infinity,d=monthsOut(Math.floor(isFinite(m)?m:0));
       return{big:isFinite(m)?m.toFixed(1)+" months":"Cash is growing",sub:isFinite(m)?"of runway · cash lasts until about "+d.toLocaleString("en-US",{month:"short",year:"numeric"}):"income covers your $18,000 in monthly expenses",
         verdict:!isFinite(m)||m>=6?["v-good","You're going to be okay"]:m>=3?["v-warn","Plan your next 90 days"]:["v-bad","Act this month"],
         rows:[["Cash in the bank",usd(cash)],["Monthly expenses",usd(exp)],["Net burn per month",burn>0?usd(burn):"$0"]],
@@ -90,7 +93,7 @@ const S={
         rows:[["Annual cost",usd(monthly*12)],["Share of $11,000 monthly profit",(share*100).toFixed(0)+"%"],["Profit left each month",usd(profit-monthly)]],
         coach:share<=.4?"You can carry this hire. Keep 3 months of their cost in reserve while they ramp up.":"Consider part-time to start, or raise prices first. Try a lower wage to compare.",
         formula:"monthly cost = wage × 2,080 hrs × 1.12 ÷ 12, compared to average monthly profit"}}},
-  okay:{ws:"P",q:"Am I going to be okay?",label:"Emergency savings",min:0,max:12,step:.5,val:2.5,fmt:v=>v+" months",
+  okay:{ws:"P",q:"Am I going to be okay?",label:"Emergency savings",min:0,max:12,step:.1,val:3.4,fmt:v=>v+" months",
     run(v){const dti=24,rate=8,sScore=Math.min(v/6,1)*40,dScore=dti<=20?30:dti<=36?22:dti<=43?12:4,rScore=Math.min(rate/15,1)*30,score=Math.round(sScore+dScore+rScore);
       return{big:score+"/100",sub:"BlackWise health score · sample profile",
         verdict:score>=75?["v-good","You're in good shape"]:score>=55?["v-warn","Okay, with one weak spot"]:["v-bad","Let's build a cushion"],
@@ -148,49 +151,88 @@ function render(){
   $("aiNote").textContent=ai?"AI Agent is on":"AI Agent is off. The math still works.";
   $("pCoachText").textContent=ai?o.coach:o.formula;
 }
-/* ---------- phone dashboard (sample numbers, laid out like the app's Dashboard tab) ---------- */
-const chev='<i>›</i>';
-const D={
-  P:{title:"Good afternoon, Avery",sub:"Personal",ask:"Ask Avery's AI Agent",cards:`
-    <div class="mcard today"><div class="meye">This afternoon · Friday</div><div class="mhead">You have $17 for lunch today</div><div class="mnote">$51 a day across your budget · what's left this month spread over 11 days</div></div>
-    <button class="mcard" data-go="cash"><div class="meye">Bank accounts</div><div class="mtitle">Cash on hand ${chev}</div><div class="mval">$4,820</div>
-      <div class="mline"><span>Checking ••2231</span><b>$3,140</b></div><div class="mline"><span>Savings ••8810</span><b>$1,680</b></div></button>
-    <div class="mcard"><div class="meye">Average month</div><div class="mtitle">Cash flow</div><div class="mval">$1,425 left over</div>
-      <div class="mline"><span>Money in</span><b>$4,200</b></div><div class="bar"><i style="width:100%"></i></div>
-      <div class="mline"><span>Money out</span><b>$2,775</b></div><div class="bar"><i class="out" style="width:66%"></i></div></div>
-    <div class="pair">
-      <button class="mcard" data-go="okay"><div class="mtitle">Emergency fund ${chev}</div><div class="mval">3.4 mo</div><div class="mnote">Months your cash covers</div></button>
-      <button class="mcard" data-go="loan"><div class="mtitle">Debt ${chev}</div><div class="mval">$22,136</div><div class="mnote">$310/mo minimums</div></button>
-    </div>
-    <div class="mcard"><div class="meye">Taxes · Sep–Dec 2026</div><div class="mtitle">Tax set-aside</div><div class="mval">$640</div><div class="mnote">Put $640 away by January 15, 2027 for your side income.</div></div>`},
-  F:{title:"Good afternoon, Avery",sub:"Family",ask:"Ask Avery's AI Agent",cards:`
-    <div class="mcard today"><div class="meye">This afternoon · Friday</div><div class="mhead">Your family has $46 for lunch today</div><div class="mnote">Counted only from accounts you both chose to share</div></div>
-    <div class="mcard"><div class="meye">Family</div><div class="mtitle">Cash on hand</div><div class="mval">$5,850</div>
-      <div class="mline"><span>Joint checking ••4417 · You</span><b>$3,250</b></div><div class="mline"><span>Bills ••0921 · Sam</span><b>$2,600</b></div></div>
-    <button class="mcard" data-go="friends"><div class="meye">This week</div><div class="mtitle">Fun money ${chev}</div><div class="mval">$85 left</div><div class="mnote">Your personal budget stays separate.</div></button>`},
-  B:{title:"Rivera Custom Cakes LLC",sub:"Business · Owner",ask:"Ask Rivera Custom Cakes LLC's AI Agent",cards:`
-    <div class="mcard"><div class="meye">Last month · November 2026</div><div class="mtitle">Profit and loss</div><div class="mval">$1,840</div>
-      <div class="mline"><span>Income</span><b>$2,910</b></div><div class="bar"><i style="width:100%"></i></div>
-      <div class="mline"><span>Expenses</span><b>$1,070</b></div><div class="bar"><i class="out" style="width:37%"></i></div></div>
-    <button class="mcard" data-go="runway"><div class="meye">Business accounts</div><div class="mtitle">Cash runway ${chev}</div><div class="mval">Not burning cash</div>
-      <div class="mnote">$6,418 on hand, and money in covers money out in an average month.</div></button>
-    <button class="mcard" data-go="million"><div class="meye">Next 13 weeks</div><div class="mtitle">Cash forecast ${chev}</div><div class="mval">$11,258</div><div class="mnote">3 known bills and deposits in the next 30 days.</div></button>
-    <button class="mcard" data-go="scorp"><div class="meye">Taxes · Sep–Dec 2026</div><div class="mtitle">Set aside for taxes ${chev}</div><div class="mval">$1,502</div></button>`}
-};
-let ws="P",range="1M";
-function head(w){const d=D[w];$("hTitle").textContent=d.title;$("hSub").textContent=d.sub;$("askPh").textContent=d.ask}
-function pane(id){["dashPane","askPane","cashPane"].forEach(p=>$(p).hidden=p!==id);
-  $("askBar").hidden=id==="cashPane";
-  $("tabDash").classList.toggle("on",id!=="askPane");$("tabCoach").classList.toggle("on",id==="askPane");
-  if(id!=="askPane")document.querySelectorAll(".ask").forEach(b=>b.setAttribute("aria-pressed","false"))}
-function dash(w){
-  if(w)ws=w;
-  ["P","F","B"].forEach(k=>$("ws"+k).setAttribute("aria-pressed",k===ws));
-  head(ws);$("dCards").innerHTML=D[ws].cards;$("dashPane").scrollTop=0;
+/* ---------- phone screens (sample numbers, laid out like the app's four tabs) ---------- */
+const ic=(n,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`,go=ic("chevron-forward");
+// Dates follow today, so the sample never shows a month that has passed.
+const long=(d,o)=>d.toLocaleString("en-US",o),MONTH=long(NOW,{month:"long"}),LAST=long(monthsOut(-1),{month:"long",year:"numeric"});
+const TAX=(()=>{const y=NOW.getFullYear(),q=[["Sep–Dec "+(y-1),new Date(y,0,15)],["Jan–Mar "+y,new Date(y,3,15)],["Apr–May "+y,new Date(y,5,15)],["Jun–Aug "+y,new Date(y,8,15)],["Sep–Dec "+y,new Date(y+1,0,15)]],
+  today=new Date(y,NOW.getMonth(),NOW.getDate()),n=q.find(x=>x[1]>=today);return{span:n[0],due:long(n[1],{month:"long",day:"numeric",year:"numeric"})}})();
+const hint=t=>`<div class="hint">${ic("arrow-forward-circle-outline")}<span>${t}</span></div>`;
+const flow=(a,x,b,y)=>`<div class="mline"><span>${a}</span><b>${usd(x)}</b></div><div class="bar"><i style="width:100%"></i></div>
+  <div class="mline"><span>${b}</span><b>${usd(y)}</b></div><div class="bar"><i class="out" style="width:${Math.round(y/x*100)}%"></i></div>`;
+const today=(head,note)=>`<div class="mcard today"><div class="tday"><span class="tico">${ic("fast-food-outline")}</span><div><div class="meye">This afternoon · ${long(NOW,{weekday:"long"})}</div><div class="mhead">${head}</div></div></div><div class="mnote">${note}</div></div>`;
+const taxCard=(title,amt,act)=>`<${act?'button data-tab="tax" data-v="tax"':"div"} class="mcard"><div class="meye">Taxes · ${TAX.span}</div><div class="mtitle">${title}${act?go:""}</div><div class="mval">${amt}</div><div class="mnote">Move ${amt} into savings by ${TAX.due}.</div></${act?"button":"div"}>`;
+const BUDGET={mine:[["Rent & utilities","home-outline",1450,1500],["Groceries","cart-outline",210,525],["Restaurants","restaurant-outline",150,400],["Gas","car-outline",88,175],["Shopping","bag-handle-outline",96,250],["Fun","film-outline",44,100]],
+  ours:[["Groceries","cart-outline",520,900],["Restaurants","restaurant-outline",140,350],["Kids","happy-outline",290,400],["Home","home-outline",230,350]]};
+let who="mine";
+function budget(){
+  const b=BUDGET[who],sum=i=>b.reduce((t,x)=>t+x[i],0);
+  return `<div class="seg" role="group" aria-label="Budget"><button data-who="mine" aria-pressed="${who==="mine"}">Personal</button><button data-who="ours" aria-pressed="${who==="ours"}">Family</button></div>
+    ${who==="ours"?today("Your family has $46 for lunch today","Counted only from accounts you both chose to share"):""}
+    <div><div class="bhead">${MONTH} budget</div><div class="mnote">${usd(sum(3)-sum(2))} left of ${usd(sum(3))}</div></div>
+    <div class="pair">${b.map(([n,i,s,t])=>{const p=Math.round(s/t*100);return `<div class="mcard${p>=90?" warn":""}"><div class="bico">${ic(i)}${n.replace("&","&amp;")}</div><div class="mval">${usd(t-s)}</div><div class="mnote">left${p>=90?" · spending fast":""}</div><div class="bar"><i style="width:${p}%"></i></div><div class="mline"><span>${usd(s)} of ${usd(t)}</span><span class="pc">${p}%</span></div></div>`}).join("")}</div>
+    ${who==="ours"?'<div class="mnote">Shared accounts only. Your personal budget is separate.</div>':""}`;
 }
-/* Cash graph: a seeded walk that ends at today's $4,820, one line per range */
-const RANGES={"1W":[8,"Past week",.012],"1M":[31,"Past month",.02],"3M":[46,"Past 3 months",.035],"1Y":[53,"Past year",.06],"ALL":[60,"All time",.07]};
-function walk(n,vol,seed){let x=seed,out=[4820];const rnd=()=>(x=(x*16807)%2147483647)/2147483647;
+const D={
+  P:{title:"Good afternoon, Avery",sub:"Personal",ask:{dash:"okay",tax:"retire",ai:"okay"},chat:"Ask Avery's AI Agent",tries:["okay","car","loan"],recent:["friends","cut"],tax:["Tax set-aside","$1,685"],
+    cards:()=>(who==="mine"?today("You have $17 for lunch today","$51 a day across your budget")+hint("Stay under this today and tomorrow's number grows."):"")+`
+    <div class="mcard"><div class="meye">Average month</div><div class="mtitle">Cash flow</div><div class="mval">$1,425 left over</div>${flow("Money in",4200,"Money out",2775)}</div>
+    <button class="mcard" data-sub="cash"><div class="meye">Bank accounts</div><div class="mtitle">Cash on hand ${go}</div><div class="mval">$9,420</div></button>
+    <div class="pair">
+      <button class="mcard" data-ask="okay"><div class="mtitle">Emergency fund ${go}</div><div class="mval">3.4 mo</div><div class="mnote">Months your cash covers</div></button>
+      <button class="mcard" data-tab="tax" data-v="debt"><div class="mtitle">Debt ${go}</div><div class="mval">${usd(DEBT.bal)}</div><div class="mnote">$${DEBT.min}/mo minimums</div></button>
+    </div>`+taxCard("Tax set-aside","$1,685",true)+budget()},
+  B:{title:"Rivera Custom Cakes LLC",sub:"Business · Owner",ask:{dash:"million",tax:"scorp",ai:"hire"},chat:"Ask your AI Agent",tries:["runway","price","hire"],recent:["million","compare"],tax:["Set aside for taxes","$1,134"],
+    cards:()=>`
+    <div class="mcard"><div class="meye">Last month · ${LAST}</div><div class="mtitle">Profit and loss</div><div class="mval">$1,840</div>${flow("Income",2910,"Expenses",1070)}</div>
+    ${hint("Check that the month looks right, then compare it with the months before.")}
+    <button class="mcard" data-sub="fore"><div class="meye">Business accounts</div><div class="mtitle">Cash runway ${go}</div><div class="mval">Not burning cash</div><div class="mnote">$6,418 on hand, and money in covers money out in an average month.</div></button>
+    <button class="mcard" data-sub="fore"><div class="meye">Next 13 weeks</div><div class="mtitle">Cash forecast ${go}</div><div class="mval">$11,258</div><div class="mnote">3 known bills and deposits in the next 30 days.</div></button>
+    ${hint("If a week dips low, move a bill or chase an invoice early.")}
+    ${taxCard("Set aside for taxes","$1,134",true)}
+    <div class="mcard"><div class="meye">As of today</div><div class="mtitle">Balance sheet</div><div class="mline"><span>What you own</span><b>$9,998</b></div><div class="mline"><span>What you owe</span><b>$1,240</b></div><div class="mline"><span>Equity</span><b>$8,758</b></div></div>`}
+};
+let ws="P",range="1M",tab="dash",taxView="debt";
+const PANES=["dash","cash","fore","ai","ask","tax","acct"],SUB={cash:["Cash","dash"],fore:["Cash forecast","dash"],ask:["AI Agent","ai"]};
+/* one screen of the phone: the tab it belongs to stays lit, and pages opened from a tab get a Back button */
+function pane(p){
+  const sub=SUB[p];tab=sub?sub[1]:p;
+  PANES.forEach(x=>$(x+"Pane").hidden=x!==p);
+  $("appHead").hidden=!!sub;$("subHead").hidden=!sub;$("glow").hidden=!!sub||p==="ai";if(sub)$("sTitle").textContent=sub[0];
+  const noAsk=p==="acct"||p==="cash"||p==="fore";$("askBar").hidden=noAsk;$("page").classList.toggle("noask",noAsk);
+  document.querySelectorAll(".tabbar button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+  if(p!=="ask")document.querySelectorAll(".ask").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("askPh").textContent=tab==="ai"?D[ws].chat:S[D[ws].ask[tab]||D[ws].ask.dash].q;
+  $("page").scrollTop=0;
+}
+const askRow=(k,i,a)=>`<button class="lrow" data-ask="${k}">${ic(i,"g")}<span>${S[k].q}</span>${ic(a)}</button>`;
+/* fill every tab for the personal side or the business */
+function side(w){
+  if(w!==ws)who="mine";ws=w;const d=D[w];
+  $("screen").classList.toggle("biz",w==="B");
+  ["P","B"].forEach(k=>$("ws"+k).setAttribute("aria-pressed",k===w));
+  $("hTitle").textContent=d.title;$("hSub").textContent=d.sub;$("dCards").innerHTML=d.cards();
+  $("aiTry").innerHTML=d.tries.map(k=>askRow(k,"sparkles-outline","arrow-up")).join("");
+  $("aiRecent").innerHTML=d.recent.map(k=>askRow(k,"chatbubble-outline","chevron-forward")).join("");
+  $("tSet").innerHTML=taxCard(...d.tax,false);
+  $("aName").textContent=w==="B"?d.title:"Avery Rivera";$("aKind").textContent=w==="B"?"Business":"Personal";
+  debtTax(taxView);
+}
+function debtTax(v){taxView=v;const t=v==="tax";
+  $("vDebt").setAttribute("aria-pressed",!t);$("vTax").setAttribute("aria-pressed",t);
+  $("taxV").hidden=!t;$("debtP").hidden=t||ws==="B";$("debtB").hidden=t||ws==="P"}
+/* payoff planner: balance month by month at the minimum plus the extra */
+function payoff(extra){let b=DEBT.bal,int=0;const left=[b];while(b>0&&left.length<600){const i=b*DEBT.rate/12;int+=i;b=Math.max(0,b+i-DEBT.min-extra);left.push(b)}return{left,int,m:left.length-1}}
+function plan(x){
+  const a=payoff(x),min=payoff(0),n=18,mo=m=>long(monthsOut(m),{month:"short",year:"numeric"});
+  $("xCols").innerHTML=Array.from({length:n},(_,i)=>`<i class="owe" style="height:${((a.left[Math.round(i/(n-1)*min.m)]||0)/DEBT.bal*100).toFixed(1)}%"></i>`).join("");
+  $("xEnd").textContent=mo(min.m);$("xFree").textContent=mo(a.m);$("xInt").textContent=usd(a.int);$("xSave").textContent=usd(min.int-a.int);
+  document.querySelectorAll("#xChips button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.x===x));
+}
+$("fCols").innerHTML=[6928,7018,7298,7588,8058,8390,8760,9080,9420,9810,10270,10760,11258].map(v=>`<i class="plan" style="height:${(v/11258*100).toFixed(1)}%"></i>`).join("");
+/* Cash graph: a seeded walk that ends at today's $9,420, one line per range */
+const RANGES={"1W":[8,"Past week",.012],"1M":[31,"Past month",.02],"3M":[46,"Past 3 months",.035],"YTD":[Math.max(8,Math.min(52,Math.ceil((NOW-new Date(NOW.getFullYear(),0,1))/6048e5))),"Year to date",.05],"1Y":[53,"Past year",.06],"ALL":[60,"All time",.07]};
+function walk(n,vol,seed){let x=seed,out=[9420];const rnd=()=>(x=(x*16807)%2147483647)/2147483647;
   for(let i=1;i<n;i++)out.unshift(out[0]*(1+(rnd()-.56)*vol*2.2));return out}
 function chart(){
   const [n,when,vol]=RANGES[range],pts=walk(n,vol,n*97+13),lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo||1)*.15,W=280,H=110;
@@ -201,38 +243,48 @@ function chart(){
     <path d="${line}L${W} ${H}L0 ${H}Z" fill="url(#cg)"/>
     <path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
   const dv=last-first;
-  $("cBig").textContent="$4,820";
+  $("cBig").textContent="$9,420";
   $("cDelta").innerHTML=`<b style="color:${col}">${dv>=0?"+":"−"}${usd(Math.abs(dv))} (${(Math.abs(dv)/first*100).toFixed(1)}%)</b> <span>${when}</span>`;
   document.querySelectorAll("#cPills button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===range));
 }
-$("wsP").onclick=()=>dash("P");$("wsF").onclick=()=>dash("F");$("wsB").onclick=()=>dash("B");
-$("dCards").onclick=e=>{const c=e.target.closest("[data-go]");if(!c)return;
-  if(c.dataset.go==="cash"){chart();pane("cashPane")}else pick(c.dataset.go)};
-$("cPills").onclick=e=>{const b=e.target.closest("button");if(b){range=b.dataset.r;chart()}};
-const goDash=()=>{dash();pane("dashPane")};
-document.querySelectorAll("[data-back]").forEach(b=>b.onclick=goDash);
-$("tabDash").onclick=goDash;
-$("tabCoach").onclick=()=>pick(S[cur].ws===(ws==="B"?"B":"P")?cur:(ws==="B"?"million":"okay"));
-$("askBar").onclick=()=>$("tabCoach").click();
+function menu(open){$("wsMenu").hidden=!open;$("wsOpen").setAttribute("aria-expanded",open);(open?$("ws"+ws):$("wsOpen")).focus({preventScroll:true})}
+$("wsOpen").onclick=()=>menu(true);
+$("wsMenu").onclick=e=>{const b=e.target.closest("button");menu(false);if(b){side(b.id.slice(2));pane(tab)}};
+$("wsMenu").onkeydown=e=>{if(e.key==="Escape")menu(false)};
 let toastT;
-document.querySelectorAll("[data-later]").forEach(b=>b.onclick=()=>{const t=$("pToast");
-  t.textContent=b.dataset.later+" is in the app. Try a full demo below.";t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)});
+function toast(name){const t=$("pToast");t.textContent="You'll find "+name+" in the app. Try a full demo below.";t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+/* every tap inside the phone: open a question, a page, a tab, or say where the rest lives */
+$("screen").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.ask)pick(d.ask);
+  else if(d.sub){if(d.sub==="cash")chart();pane(d.sub)}
+  else if(d.tab){if(d.v)debtTax(d.v);pane(d.tab)}
+  else if(d.who){who=d.who;const y=$("page").scrollTop,seg=b.parentNode.offsetTop;$("dCards").innerHTML=D[ws].cards();
+    const now=$("dCards").querySelector("[data-who]").parentNode;$("page").scrollTop=y+now.offsetTop-seg;now.querySelector(`[data-who=${who}]`).focus({preventScroll:true})}
+  else if(d.x)plan(+d.x);
+  else if(d.d){$("fDed").textContent=d.d;document.querySelectorAll("#fChips button").forEach(c=>c.setAttribute("aria-pressed",c===b))}
+  else if(d.later)toast(d.later);
+});
+$("page").onscroll=()=>$("pStatus").classList.toggle("on",$("page").scrollTop>12);
+$("vDebt").onclick=()=>debtTax("debt");$("vTax").onclick=()=>debtTax("tax");
+$("cPills").onclick=e=>{const b=e.target.closest("button");if(b){range=b.dataset.r;chart()}};
+$("pBack").onclick=()=>pane(tab);
+$("askBar").onclick=()=>pick(D[ws].ask[tab]);
 
 function pick(key){
-  pane("askPane");
   if(key!==cur)model=0;cur=key;const s=cfg(S[key]),r=$("pRange");
   r.min=s.min;r.max=s.max;r.step=s.step;r.value=s.val;
+  if(s.ws!==ws)side(s.ws);
+  pane("ask");
   document.querySelectorAll(".ask").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===key));
-  if(s.ws==="B"?ws!=="B":ws==="B")ws=s.ws;
-  head(ws);$("askPane").scrollTop=0;
   render();
 }
 $("asks").onclick=e=>{const b=e.target.closest(".ask");if(b)pick(b.dataset.s)};
 $("pRange").oninput=render;
 $("pModels").onchange=e=>{model=+e.target.value;pick(cur)};
-function setAI(on){ai=on;["aiSwitch","aiSwitch2"].forEach(id=>$(id).setAttribute("aria-checked",on));$("aiLabel2").textContent=on?"AI Agent is on":"AI Agent is off. Scenarios still work.";render()}
-$("aiSwitch").onclick=()=>setAI(!ai);$("aiSwitch2").onclick=()=>setAI(!ai);
-render();dash("P");pane("dashPane");
+function setAI(on){ai=on;["aiSwitch","aiSwitch2","aiSwitch3"].forEach(id=>$(id).setAttribute("aria-checked",on));$("aiLabel2").textContent=on?"AI Agent is on":"AI Agent is off. Scenarios still work.";render()}
+$("aiSwitch").onclick=$("aiSwitch3").onclick=()=>setAI(!ai);$("aiSwitch2").onclick=()=>setAI(!ai);
+render();side("P");plan(100);pane("dash");
 
 /* rotating question under the home headline: one question every 3.5s, pauses on hover/focus, when the tab is hidden,
    and for people who ask for less motion; picking a question below shows it up top and stops the rotation */
