@@ -38,3 +38,7 @@ strong{color:var(--ink)}
 .doc h2{padding-top:12px;border-top:1px solid var(--line);margin-top:40px}
 .top{font-size:.85rem}
 h2[id],h3[id]{scroll-margin-top:16px}
+/* A long web address wraps instead of pushing the page sideways on a small phone. */
+code{overflow-wrap:anywhere}
+/* The same focus ring as the home page, for anyone moving by keyboard. */
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
