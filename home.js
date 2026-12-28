@@ -22,6 +22,8 @@ document.addEventListener("click",e=>{
 $("menuBtn").onclick=()=>{const o=$("mainNav").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o)};
 const h=location.hash.slice(1);
 if(h==="privacy"||h==="terms") location.replace("/"+h); // old in-page links moved to their own pages
+const MOVED={advisors:"/cpa","firm-paid":"/cpa#firm-paid","keep-quickbooks":"/cpa#keep-quickbooks"};
+if(Object.hasOwn(MOVED,h)) location.replace(MOVED[h]);
 const hEl=h&&!views.some(v=>v.dataset.view===h)&&document.getElementById(h),hView=hEl&&hEl.closest("[data-view]");
 hView?show(hView.dataset.view,h):show(h||"home"); // #firm-paid etc. open their page, then scroll
 

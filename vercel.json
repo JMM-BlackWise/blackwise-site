@@ -4,12 +4,7 @@
   "redirects": [
     {
       "source": "/advisors",
-      "destination": "/#advisors",
-      "permanent": false
-    },
-    {
-      "source": "/cpa",
-      "destination": "/#advisors",
+      "destination": "/cpa",
       "permanent": false
     },
     {
