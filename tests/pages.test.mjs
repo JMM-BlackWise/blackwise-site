@@ -1,5 +1,5 @@
 // Run with: node --test tests/pages.test.mjs
-// Pages with their own address that share page.css and page.js (/cpa, /shops): one headline each,
+// Pages with their own address that share page.css and page.js (/cpa, /shops, /cash-flow-forecast): one headline each,
 // every link lands somewhere, and every drawing is there.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
