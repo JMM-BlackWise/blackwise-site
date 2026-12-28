@@ -7,8 +7,8 @@ const msgs = {
 };
 const params = new URLSearchParams(location.search);
 const status = params.get("status");
-// Other sign-ins land here too (?app=hubspot|intacct|stripe|gusto|finch): name that app, never QuickBooks.
-const other = { hubspot: "HubSpot", intacct: "Sage Intacct", stripe: "Stripe", gusto: "Gusto", finch: "Payroll" }[params.get("app")];
+// Other sign-ins land here too (?app=hubspot|intacct|stripe|square|gusto|finch): name that app, never QuickBooks.
+const other = { hubspot: "HubSpot", intacct: "Sage Intacct", stripe: "Stripe", square: "Square", gusto: "Gusto", finch: "Payroll" }[params.get("app")];
 if (other) {
   document.title = other + " Connection · BlackWise";
   msgs.connected = [other + " is connected", "Your " + (other === "Payroll" ? "payroll" : other) + " account is now connected to BlackWise. Go back to BlackWise to see it."];
