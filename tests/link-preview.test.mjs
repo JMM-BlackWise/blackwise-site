@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url));
 
 test('every public page has a preview title, text, address and picture', () => {
-  for (const page of ['index', 'cpa', 'docs', 'support', 'privacy', 'terms', 'disclosures']) {
+  for (const page of ['index', 'cpa', 'shops', 'docs', 'support', 'privacy', 'terms', 'disclosures']) {
     const html = read(`${page}.html`).toString();
     for (const p of ['title', 'description']) assert.match(html, new RegExp(`property="og:${p}" content="[^"]{8,}"`), `${page} ${p}`);
     assert.ok(html.includes(`property="og:url" content="https://blackwiseai.com/${page === 'index' ? '' : page}"`), page);

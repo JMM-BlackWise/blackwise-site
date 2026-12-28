@@ -1,9 +1,9 @@
 // Run with: node --test tests/cpa.test.mjs
 // The accountant page has its own address. Old links still reach it, its words live in one place,
-// every link on it lands somewhere, and its sample numbers add up.
+// and its sample numbers add up. Its links are checked in pages.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), 'utf8');
@@ -29,20 +29,6 @@ test('the accountant section is not on the home page too', () => {
   assert.ok(!home.includes('data-view="advisors"'));
   assert.ok(!home.includes('Dainen Brass'));
   assert.equal(cpa.match(/<h1/g).length, 1);
-});
-
-test('every link on the page lands on something that exists', () => {
-  for (const [, href] of cpa.matchAll(/<a [^>]*href="([^"]+)"/g)) {
-    if (/^(https:\/\/app\.blackwiseai\.com|mailto:info@blackwiseai\.com)/.test(href)) continue;
-    const [, path, , id] = href.match(/^(\/[\w-]*)?(#([\w-]+))?$/) || assert.fail(href);
-    const file = !path ? 'cpa.html' : path === '/' ? 'index.html' : `${path.slice(1)}.html`;
-    assert.ok(existsSync(new URL(file, root)), href);
-    if (id) assert.ok(read(file).includes(`data-view="${id}"`) || read(file).includes(`id="${id}"`), href);
-  }
-});
-
-test('every drawing the page uses is on the page', () => {
-  for (const [, id] of cpa.matchAll(/<use href="#([\w-]+)"/g)) assert.ok(cpa.includes(`<symbol id="${id}"`), id);
 });
 
 test('the sample review adds up', () => {
