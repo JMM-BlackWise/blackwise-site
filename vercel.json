@@ -43,7 +43,7 @@
       "permanent": false
     },
     {
-      "source": "/demo/:audience(personal|student|starting|business|cpa|advisor)",
+      "source": "/demo/:audience(personal|student|starting|business|barbershop|cpa|advisor)",
       "destination": "https://app.blackwiseai.com/demo/:audience",
       "permanent": false
     }
