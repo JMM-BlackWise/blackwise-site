@@ -25,9 +25,9 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:
 .brand .mark{width:.82em;height:.95em;vertical-align:-.12em;margin-right:.32em;color:var(--green)}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:20px;padding-block:14px}
-.nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav{display:flex;align-items:center;gap:20px;padding-block:14px;white-space:nowrap}
+.nav nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem}
 .nav nav a[aria-current="page"],.nav nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 20px;font:700 .95rem var(--f-body);cursor:pointer;text-decoration:none;transition:transform .15s}
 .btn:active{transform:scale(.97)}
@@ -35,13 +35,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:col
 .btn-green{background:var(--green);color:#fff}
 .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .menu{display:none;margin-left:auto;background:none;border:0;font:700 1rem var(--f-body);color:var(--ink);cursor:pointer}
-@media (max-width:780px){
+@media (max-width:1140px){
   .menu{display:block}
   .nav{flex-wrap:wrap}
-  .nav nav{display:none;width:100%;flex-direction:column;gap:12px;margin:0;padding-block:8px}
+  .nav nav{display:none;order:1;width:100%;flex-direction:column;gap:12px;margin:0;padding-block:8px}
   .nav nav.open{display:flex}
-  .nav .login-btn{display:none}
 }
+@media (max-width:780px){.nav .login-btn{display:none}}
 .eyebrow{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .hero-band .wise{color:var(--screen-green)}
 .lede{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 0 26px}
