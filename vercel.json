@@ -39,7 +39,7 @@
     },
     {
       "source": "/demo",
-      "destination": "/#demos",
+      "destination": "/#who",
       "permanent": false
     },
     {
