@@ -31,14 +31,14 @@
 
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Effective October 23, 2026 · Last updated December 27, 2026</p>
+<p class="meta">Effective October 23, 2026 · Last updated January 2, 2027</p>
 
 <p class="note"><strong>The short version.</strong> We collect what we need to run BlackWise and nothing more. You choose which accounts to connect, and you can disconnect them at any time. Our access to bank and QuickBooks data is read only. We do not sell your data and we do not use it for advertising. AI features are optional and can be turned off.</p>
 
 <ol class="toc">
   <li><a href="#who">Who we are</a></li>
   <li><a href="#collect">Information we collect</a></li>
-  <li><a href="#connected">Connected accounts: Plaid, QuickBooks, Gusto and calendars</a></li>
+  <li><a href="#connected">Connected accounts: Plaid, QuickBooks, Gusto, sales apps and calendars</a></li>
   <li><a href="#use">How we use information</a></li>
   <li><a href="#ai">AI features</a></li>
   <li><a href="#share">How we share information</a></li>
@@ -70,7 +70,7 @@
 <h3>If you book an appointment with a business that uses BlackWise</h3>
 <p>Some shops take bookings on a BlackWise booking page. When you book there or join its waitlist, we collect your name, email address, your phone number if you give one, anything you type in the note, and the appointment itself, for that shop. The shop sees this information. We use it to confirm your appointment, remind you about it, and send you a link to see or cancel it, by email. <strong>We text you only if you tick the box asking for texts</strong>, and you can reply STOP at any time. If the shop takes a deposit or keeps a card on file, Stripe collects your card for the shop's own Stripe account. BlackWise never sees your full card number and never holds the money.</p>
 <h3>Information from accounts you connect</h3>
-<p>If you choose to connect a bank, card, loan, investment, accounting or payroll account, or a calendar, we receive information from that account. Section 3 explains exactly what we receive.</p>
+<p>If you choose to connect a bank, card, loan, investment, accounting, payroll or sales account, or a calendar, we receive information from that account. Section 3 explains exactly what we receive.</p>
 <h3>Information collected automatically</h3>
 <ul>
   <li><strong>Device and error data:</strong> app version, device type, operating system and crash reports (sent to our error monitoring provider, Sentry, without your name, email or financial data). We use it to keep the Service working and to fix problems. We do not use analytics tools that track the screens or features you use. The only feature that saves which screens you were on is Suggested time, described above, and only while you have it on.</li>
@@ -78,7 +78,7 @@
   <li><strong>Cookies and local storage:</strong> used to keep you signed in and to remember settings. We do not use advertising cookies.</li>
 </ul>
 
-<h2 id="connected">3. Connected accounts: Plaid, QuickBooks, Gusto and calendars</h2>
+<h2 id="connected">3. Connected accounts: Plaid, QuickBooks, Gusto, sales apps and calendars</h2>
 <h3>Bank, card, loan and investment accounts (Plaid)</h3>
 <p>We use Plaid Inc. ("Plaid") to connect your financial accounts. When you connect an account, you sign in through Plaid's secure screen. <strong>We never see or store your bank username or password.</strong> Depending on the features you use, Plaid may share the following with us:</p>
 <ul>
@@ -101,12 +101,21 @@
 <p>If you connect Gusto, we read your company's payroll runs, employees' names, pay and taxes to fill in your payroll and tax numbers. You approve the connection on Gusto's screen, and you can disconnect it at any time.</p>
 <p>You can disconnect QuickBooks at any time in BlackWise, or from your QuickBooks account under Apps. When you disconnect, we revoke our access with Intuit and delete the stored tokens right away.</p>
 
+<h3>Sales apps (Square, Stripe and HubSpot)</h3>
+<p>Business users can connect the apps they sell with. These connections are read only: through them, BlackWise can't change anything in your Square, Stripe or HubSpot account, and can't charge cards, give refunds or move money. Taking payments through BlackWise is a separate feature that you set up yourself.</p>
+<ul>
+  <li><strong>Square:</strong> you sign in on Square's own page, so we never see your Square password. We read your business name and locations, payments, refunds and orders. For each sale we keep the date, amounts, tax, tip, fees, the main item or service sold, and Square's ID number for the customer. We don't ask Square for your customers' names or contact details.</li>
+  <li><strong>Stripe:</strong> you make a read-only key in your own Stripe account and give it to us. We check the key first and don't accept one that can make charges, refunds or payouts. We read your sales, refunds, fees and payouts. For each sale we keep the date, amounts, tax, fees, description, and the customer's name and email address if Stripe has them, so we can count customers and avoid counting a sale twice.</li>
+  <li><strong>HubSpot:</strong> you sign in on HubSpot's own page, so we never see your HubSpot password. We read your deals, deal stages, products and salespeople, and the company or contact on a deal. We keep totals, including sales by salesperson and product. We keep a customer's name and email address only when you turn a won deal into a BlackWise invoice.</li>
+</ul>
+<p>You can disconnect any of these at any time in BlackWise. When you do, we stop reading the account and delete the stored tokens or key right away. For Stripe, also delete the key in your Stripe account. Sales already read from Square and Stripe, and any entries made in your books from them, stay in BlackWise. You can remove the sales report yourself or ask us to delete what we read. HubSpot totals are deleted when you disconnect, but invoices you made from HubSpot deals stay.</p>
+
 <h3>Calendars (Google, iCloud and Calendly)</h3>
 <p>If your shop uses online booking, each person who takes appointments can connect their own calendar. With Google Calendar you approve the connection on Google's screen. With iCloud you give us your Apple ID email and an app-specific password you make for BlackWise, never your normal Apple password. With Calendly you give us a personal access token. We read the start and end times of the events on the calendar you connect, so those times can't be booked, and with Google and iCloud we add your BlackWise appointments to it. We keep only the busy times, not what your other events are about. You can disconnect a calendar at any time.</p>
 <p>BlackWise's use and transfer of information received from Google APIs to any other app adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h3>How we protect connection tokens</h3>
-<p>Access tokens and passwords for the accounts you connect (Plaid, Intuit, Gusto and calendars) are encrypted before they are stored, and only our servers can use them. They are never sent to your phone or browser and are never visible to other users.</p>
+<p>Access tokens, keys and passwords for the accounts you connect (Plaid, Intuit, Gusto, Square, Stripe, HubSpot and calendars) are encrypted before they are stored, and only our servers can use them. They are never sent to your phone or browser and are never visible to other users.</p>
 
 <h2 id="use">4. How we use information</h2>
 <ul>
@@ -140,7 +149,7 @@
   <li><strong>People you invite.</strong> If you invite an accountant, advisor or team member to a business workspace, they can see that workspace's data. You can remove them at any time.</li>
   <li><strong>Advisors you give personal access.</strong> An advisor sees your personal finances only after you grant it. You choose all accounts or only some, full detail or balances only, and an end date if you want one. You can narrow or revoke it at any time, and it ends right away. What an advisor decides or comments on in your review queue is kept in your activity history.</li>
   <li><strong>Your family.</strong> If you join a family, you choose for each personal account whether family members see it in full (balance and transactions), see only its balance, or don't see it at all. New accounts start private. Family members see who spent each shared transaction and can change its category; those changes are kept in your activity history. Business accounts are never shared through a family, and an advisor you give access to never sees another family member's accounts through you. When you or another member leaves or is removed, access ends right away.</li>
-  <li><strong>Service providers.</strong> Companies that help us run the Service, under contracts that limit how they use your data. These include our hosting provider (Vercel), our database and sign-in provider (Supabase), Plaid, Intuit, Gusto, our payment providers (Stripe, and Apple for purchases in the iPhone app), Apple and Google (when you sign in with them or connect a calendar), Calendly (when you connect it), our text message provider (Twilio, for appointment texts), our error monitoring provider (Sentry), our app update and notification provider (Expo), our AI provider (Anthropic, only when AI is on) and our email provider (Resend).</li>
+  <li><strong>Service providers.</strong> Companies that help us run the Service, under contracts that limit how they use your data. These include our hosting provider (Vercel), our database and sign-in provider (Supabase), Plaid, Intuit, Gusto, our payment providers (Stripe, and Apple for purchases in the iPhone app), Apple and Google (when you sign in with them or connect a calendar), Calendly, Square and HubSpot (when you connect them), our text message provider (Twilio, for appointment texts), our error monitoring provider (Sentry), our app update and notification provider (Expo), our AI provider (Anthropic, only when AI is on) and our email provider (Resend).</li>
   <li><strong>Apps you connect.</strong> If you connect BlackWise to your own Claude account, Claude reads the workspaces you picked, and adds only what you ask it to, when you ask. See <a href="#ai">AI features</a>.</li>
   <li><strong>Legal reasons.</strong> When required by law, subpoena or court order, or to protect the rights, safety or property of our users, the public or BlackWise.</li>
   <li><strong>Business transfers.</strong> If BlackWise is part of a merger, acquisition or sale of assets, your information may transfer, and this policy will continue to protect it.</li>
