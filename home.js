@@ -340,7 +340,7 @@ function setMode(m){mode=m;$("tIn").setAttribute("aria-pressed",m==="in");$("tUp
   $("aSubmit").textContent=m==="in"?"Log in":"Create account";$("aPass").autocomplete=m==="in"?"current-password":"new-password";$("aMsg").textContent=""}
 // New accounts start in the app, which asks the 18+ question and Personal or Business before anything else.
 $("tIn").onclick=()=>setMode("in");$("tUp").onclick=()=>{location.href="https://app.blackwiseai.com/sign-in?mode=signup"};
-function signedIn(user){$("authForm").hidden=!!user;$("signedIn").hidden=!user;if(user)$("who").textContent=user.email}
+function signedIn(user){$("authForm").hidden=!!user;$("signedIn").hidden=!user;if(user)$("signedInEmail").textContent=user.email}
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();const m=$("aMsg");
   if(!sb)return say(m,"Login isn't available in this preview. It works once the site is live on blackwiseai.com.");

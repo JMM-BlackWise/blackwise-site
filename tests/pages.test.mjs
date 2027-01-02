@@ -30,3 +30,10 @@ test('every link lands on something that exists', () => {
 test('every drawing a page uses is on that page', () => {
   for (const page of pages) for (const [, id] of read(page).matchAll(/<use href="#([\w-]+)"/g)) assert.ok(read(page).includes(`<symbol id="${id}"`), `${page} #${id}`);
 });
+
+test('no page uses the same id twice, so a script never writes over the wrong part', () => {
+  for (const page of readdirSync(root).filter((f) => f.endsWith('.html'))) {
+    const ids = [...read(page).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], page);
+  }
+});
